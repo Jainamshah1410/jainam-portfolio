@@ -18,7 +18,6 @@ function update(k){
  b.dataset.theme=p.theme;b.dataset.effect=p.name;b.dataset.role=p.role;b.dataset.layout=p.layout;b.dataset.arrival=p.arrival
  id('themeMode').textContent=p.theme==='dark'?'☼':'☾';id('themeMode').title=p.theme==='dark'?'Try light mode':'Try dark mode'
  if(window.stopped===p.motion&&typeof stop==='function')stop(!p.motion)
- if(k==='motion'&&!p.motion)solo(null)
  mix.forEach(x=>x.volume=x.gain*vol())
  if(k==='volume'||k==='init')v.volume=vol()
  sync.forEach(fn=>fn(k));dispatchEvent(new Event('refresh'))
@@ -204,8 +203,8 @@ if(pg==='about'){
 const journey=id('journey'),key=id('walkPlay')
  let profileShortcut=el('button','under profileShortcut',w.profiles[0]+' ↓');profileShortcut.onclick=()=>parent.showProfiles();q('.chapterButtons').append(profileShortcut)
  say('#journeyLink',w.labels[4]+' ↓');say('.chapterHead h2',w.labels[4]);say('#seeAll',w.labels[3]+' ＋')
- let complete=false,walking=false,raf=0,lastStop=-1,manualMute=false,inJourney=false
-const last=w.chapters.length-1,under=audio('kgf.mp3',false,.72)
+ let complete=false,walking=false,raf=0,lastStop=-1,inJourney=false
+const last=w.chapters.length-1
 function chapter(i){
  if(lastStop===i)return
  lastStop=i
@@ -226,7 +225,6 @@ kgf.onplay=()=>{walking=true;key.textContent='Ⅱ Pause journey';cancelAnimation
 kgf.onpause=stopWalk
 kgf.onended=()=>{complete=true;stopWalk();chapter(last)}
 key.onclick=()=>{
- manualMute=true
  if(!kgf.paused){kgf.pause();return}
  if(!id('history').hidden)id('seeAll').click()
  if(complete||!kgf.currentTime){complete=false;kgf.currentTime=0;lastStop=-1}
@@ -235,20 +233,14 @@ key.onclick=()=>{
 }
 function scoreScroll(){
  const box=journey.getBoundingClientRect(),here=box.top<innerHeight*.48&&box.bottom>innerHeight*.45
- if(here&&!inJourney){inJourney=true;tryScore()}
- if(!here&&inJourney){inJourney=false;manualMute=false;under.pause();kgf.pause()}
-}
-function tryScore(){
- if(!inJourney||!id('history').hidden||!vol()||manualMute||!kgf.paused||!under.paused||!p.motion||under.ended)return
- solo(under);under.play().catch(()=>{})
+ // The Play journey button owns its soundtrack. Scrolling can only stop it.
+ if(!here&&inJourney)kgf.pause()
+ inJourney=here
 }
 addEventListener('scroll',scoreScroll,{passive:true})
-for(const ev of ['touchend','click','keydown'])document.addEventListener(ev,e=>{if(!e.target.closest('button,textarea,a'))tryScore()},{passive:true})
-id('seeAll').addEventListener('click',()=>{if(!id('history').hidden)under.pause()})
-music.addEventListener('click',()=>{if(inJourney)manualMute=true})
 requestAnimationFrame(scoreScroll)
 
-function interrupt(){if(walking){manualMute=true;kgf.pause()}}
+function interrupt(){if(walking)kgf.pause()}
  addEventListener('wheel',interrupt,{passive:true});addEventListener('touchmove',interrupt,{passive:true})
  document.addEventListener('click',e=>{if(!e.target.closest('#walkPlay,#night,.soundWalk'))interrupt()},true)
  document.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','PageDown','PageUp','End','Home'].includes(e.key))interrupt()})

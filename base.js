@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],root=document.documentElement,body=document.body,page=body.dataset.page,home=page==='index',clamp=n=>Math.max(0,Math.min(1,n)),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-let cfg={look:0,light:0,cam:0,fx:0,stop:reduce}
+let cfg={look:0,light:0,cam:0,fx:0,stop:false}
 try{Object.assign(cfg,JSON.parse(sessionStorage.PreviewDraftV24||'{}'))}catch{}
 window.pick={act:1,animation:3,cam:0,light:0};window.move={x:0,y:0,p:0,sec:0,beat:0,press:0}
 window.studioLight=(key,rim,back,camera)=>{
@@ -18,8 +18,7 @@ function setup(){
  root.classList.toggle('paused',cfg.stop)
  body.dataset.look=cfg.look;body.dataset.light=cfg.light;body.dataset.cam=cfg.cam
  pick.cam=[0,4,0][cfg.cam];pick.light=[0,3,1][cfg.light]
- $('#halt').innerHTML=cfg.stop?'<svg viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" style="stroke-width:3"/></svg>'
- $('#halt').setAttribute('aria-label',cfg.stop?'Resume motion':'Pause motion')
+ $('#halt').textContent=cfg.stop?'Resume motion':'Pause motion'
  $('#options').innerHTML=Object.entries(controls).map(([k,[name,...names]])=>'<p>'+name+'</p><div class="row">'+names.map((n,i)=>'<button data-key="'+k+'" data-i="'+i+'" aria-pressed="'+(cfg[k]===i)+'">'+n+'</button>').join('')+'</div>').join('')
  try{sessionStorage.PreviewDraftV24=JSON.stringify(cfg)}catch{}
  window.dispatchEvent(new Event('refresh'))
@@ -28,7 +27,7 @@ cfg.stop=!parent.pref.motion;setup()
 $('#options').onclick=e=>{let b=e.target;if(b.dataset.key){cfg[b.dataset.key]=+b.dataset.i;setup();$('#options [data-key="'+b.dataset.key+'"][data-i="'+b.dataset.i+'"]').focus()}}
 function stop(v){let el=$('#journey'),y=el?.getBoundingClientRect().top,below=el?.getBoundingClientRect().bottom<80,before=el?.offsetHeight;if(cfg.stop!==v){cfg.stop=v;$('#pause')?.click()}setup();if(el&&y<0){let a=all('.stepNav .steps button').findIndex(b=>b.getAttribute('aria-pressed')==='true');window.scrollTo({top:below?at(el)-y+el.offsetHeight-before:at(el)+Math.max(0,el.offsetHeight-$('.skyPin').offsetHeight)*(.05+.90*a/8),behavior:'instant'})}}
 $('#halt').onclick=()=>stop(!cfg.stop)
-$('#reset').onclick=()=>{Object.assign(cfg,{look:0,light:0,cam:0,fx:0});stop(reduce)}
+$('#reset').onclick=()=>{Object.assign(cfg,{look:0,light:0,cam:0,fx:0});stop(false)}
 function settings(v){$('aside').hidden=!v;$('#tune').setAttribute('aria-expanded',v)}
 $('#tune').onclick=()=>settings($('aside').hidden)
 addEventListener('pointerdown',e=>{if(!e.target.closest('aside,#tune'))settings(false)})

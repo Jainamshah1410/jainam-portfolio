@@ -1,7 +1,9 @@
 'use strict'
 const q=s=>document.querySelector(s),a=s=>[...document.querySelectorAll(s)],frame=q('#screen'),book=q('#profilesPane'),safe=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))
 const routes=['strategy','creative','ai','video','personal'],related=['research','films','divine','production','stageArt']
-const fresh={theme:'dark',motion:!matchMedia('(prefers-reduced-motion:reduce)').matches,volume:0,name:0,role:0,keys:1,opening:0,score:0,reveal:0,repeat:0,heading:0,land:0,layout:0,arrival:1,bio:0,art:0,feature:0,keysOn:true,scratchOn:true}
+// Start the scenes on every fresh visit. A visitor's pause applies across routes.
+// The stylesheets still tone down transitions when the device requests it.
+const fresh={theme:'dark',motion:true,volume:0,name:0,role:0,keys:1,opening:0,score:0,reveal:0,repeat:0,heading:0,land:0,layout:0,arrival:1,bio:0,art:0,feature:0,keysOn:true,scratchOn:true}
 window.words=structuredClone(defaults);window.pref={...fresh};window.clips=[]
 window.saveDraft=()=>{}
 let pg='',view='',refresh=false
@@ -14,6 +16,8 @@ function installNavigation(){
   if(!a||e.defaultPrevented||a.hasAttribute('download')||e.button!==0||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return
   if(a.dataset.pageLink){
    e.preventDefault()
+   // Let the route handler alone own this click, even on an explicit index.html URL.
+   e.stopImmediatePropagation()
    const [page,section]=a.dataset.pageLink.split('/')
    parent.change(page,section)
   }else if(!window.jump&&a.getAttribute('href').startsWith('#')){
@@ -28,6 +32,10 @@ function assemble(p){
  const safeRoot=safe(root.href)
  const early='<script>('+installNavigation.toString()+')()<\/script>'
  return pageMarkup(p).replace('<head>','<head>'+early)
+  .replace('<button id="halt" aria-label="Pause motion"></button>','')
+  .replace('<div id="options">','<button type="button" id="halt" class="motionSetting">Pause motion</button><div id="options">')
+  .replace('</head>','<style>header .tools #tune{display:grid!important;place-items:center}aside .motionSetting{display:block;width:100%;min-height:38px;margin-top:12px;padding:8px 12px;border:1px solid currentColor;border-radius:22px;font-weight:600}</style></head>')
+  .replace(/src="(base|character\/controls|edition)\.js"/g,'src="$1.js?v=motion3"')
   .replace(/href="(index|projects|services|about)\.html(?:#([\w-]+))?"/g,(_,page,id)=>{
    const path=page+(id?'/'+id:'')
    return 'href="'+safeRoot+'#'+path+'" target="_top" data-page-link="'+path+'"'
