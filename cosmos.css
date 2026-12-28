@@ -1,0 +1,100 @@
+
+/* About · a night at the lake */
+.portraitScene{background:#080e2e;color:#fff;padding-block:12svh 9svh}
+.galaxy,.starlight,.field{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.galaxy{background:linear-gradient(90deg,#02051b7a 0%,transparent 57%),linear-gradient(0deg,#080f2f78,transparent 16%),url(media/galaxy.png) 50% 50%/cover;transform-origin:50% 72%}
+.starlight b,.field b{position:absolute;animation:twinkle 6s ease infinite alternate;color:#f8e8ff;text-shadow:0 0 12px #ebd7ff;font:16px A}
+@keyframes twinkle{0%,32%{opacity:.22;scale:.72}85%,100%{opacity:1;scale:1.08}}
+[data-look="1"] .galaxy{filter:hue-rotate(-53deg)}[data-look="2"] .galaxy{filter:grayscale(.94)}
+.portraitScene .copy{width:51%;text-shadow:0 4px 30px #0a092c4d}
+.portraitScene h1{font-size:min(10.9vw,17svh);font-weight:455;line-height:.89;letter-spacing:-.066em}
+.portraitScene .tiny{color:#dedffd;gap:10px;margin-bottom:25px}
+.portraitScene .tiny:before{content:'✦';font:20px A}
+.portraitScene .copy p{font-size:clamp(19px,1.95vw,42px);font-weight:520;letter-spacing:-.035em;color:#fff6fc;margin:4svh 0 5svh}
+.instant{color:#17162b;width:min(31vw,44svh);margin-right:3.2vw}
+.instant button{box-shadow:0 30px 65px #0608248e,0 2px 4px #22142860}
+[data-cam="1"] .instant{rotate:-7deg}[data-cam="2"] .instant{scale:1.07}
+#journey{display:block;min-height:0;height:470svh;padding:0;overflow:visible;background:#080c24;color:#fafaff;overflow-anchor:none}
+.skyPin{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:sticky;top:0;padding:12svh var(--g) 7svh;isolation:isolate;overflow:hidden}
+.field{background:linear-gradient(180deg,#07092266,#0407257d 80%,#070b21),radial-gradient(ellipse at calc(20% + 58% * var(--pos,0)) 60%,#443c9e 0%,#101532 58%,#05091c 85%)}
+.field:after{content:'';position:absolute;inset:0;opacity:.13;background:url(media/galaxy.png) center 34%/cover;mask-image:linear-gradient(#000,transparent 95%);transform:scale(1.18) translateX(calc(-7% * var(--pos,0)))}
+.chapterHead{margin-bottom:4svh}
+.chapterHead h2{font:485 min(6.4vw,10svh)/1 F;letter-spacing:-.062em}
+#seeAll{white-space:nowrap}
+.chapterWrap{grid-template-columns:1.02fr 1fr;gap:6.5vw}
+.window{padding:6px;border-radius:44% 44% 32px 32px/55% 55% 32px 32px;border:1px solid #adbeff8a;position:relative;width:min(39vw,65svh);justify-self:center}
+.window:before,.window:after{position:absolute;content:'✦';color:#fffcda;font:clamp(26px,3vw,50px) A;text-shadow:0 0 30px #ded7ff;top:14%;left:8%;z-index:1}.window:after{left:auto;right:4%;top:26%;font-size:26px}
+.walkScene{border-radius:inherit;aspect-ratio:1.38;background:#242555;box-shadow:0 10px 30px #09062066;max-height:none}
+.stillJourney{background-size:cover;background-position:center}
+#night{top:auto;bottom:13px;right:13px;color:#080e2e;width:40px;height:40px;font-size:23px}
+.chapter span{color:#becaff;font-size:clamp(15px,1.25vw,24px);font-weight:650}
+.chapter h3{margin:2.4svh 0;font-size:min(4vw,7svh);line-height:1.01;letter-spacing:-.045em}
+.chapter p{color:#e0e6fa;font-size:clamp(16px,1.37vw,25px);max-width:29em}
+.stepNav{margin-top:4svh}.stepNav :is(.prev,.next){border-color:#ffffff6e}
+.stepNav :is(.prev,.next):hover{background:#f4f5ff;color:#141d40}
+.constellation{position:relative;width:100%;height:8svh;margin-top:5svh}
+.constellation svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.constellation b{color:#918add;font:22px/1 A;position:absolute;translate:-50% -50%;transition:color .45s,scale .6s;text-shadow:0 0 14px #5040d2}
+.constellation b.lit{color:white;scale:1.43;text-shadow:0 0 13px #fdb4ff,0 0 27px #fff}
+.skipstory{align-self:flex-end;font-size:14px;display:inline-flex;align-items:center;min-height:36px}
+#journey.listing{height:auto;background:var(--paper);color:#101327}
+.listing .skyPin{position:relative;min-height:0;padding:125px var(--g) 0;background:#080e26;color:white}
+.listing .constellation,.listing .skipstory{display:none}
+.listing #history{padding:5svh var(--g) 12svh}
+.listing #history article{border-color:#aabad566}
+.listing #history .career{background:#dfe8ff}
+.listing .skyPin{padding-bottom:15px}
+.paused #journey{height:auto}
+@media(min-width:761px) and (max-aspect-ratio:1/1){
+ .portraitScene{min-height:90svh}.skyPin{padding:13svh 6vw 9svh}
+ .chapterWrap{grid-template-columns:1fr 1fr;gap:4vw}.stepNav{gap:6px}
+ .chapterHead h2{font-size:8vw}.chapter h3{font-size:5vw}.chapter p{font-size:16px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .portraitScene{gap:4svh;padding:89px var(--g) calc(var(--foot) + 39px)}
+ .portraitScene .copy{width:100%;text-align:center}
+ .portraitScene .tiny{justify-content:center;margin:0 0 12px}
+ .portraitScene h1{font-size:12vw;letter-spacing:-.06em}
+ .portraitScene .copy p{font-size:clamp(16px,4.95vw,24px);margin:18px auto 25px;white-space:nowrap}
+ .portraitScene .actions{justify-content:center}
+ .instant{width:min(51vw,30svh);margin:0;rotate:6deg}
+ .galaxy{background:linear-gradient(180deg,transparent 38%,#080a2e73 63%,#090e3390 89%,#070c21),url(media/galaxy.png) 61% center/cover}
+ .portraitScene .copy{text-shadow:0 1px 10px #080c32}
+ .chapterHead h2{font-size:9.25vw}
+ .chapterHead{margin-bottom:2svh}
+ .skyPin{padding:78px var(--g) calc(var(--foot) + 12px)}
+ .window{width:min(100%,45svh);align-self:center}
+ .chapterWrap{gap:2.7svh}
+ .chapter h3{font-size:clamp(26px,7.6vw,43px);margin:10px 0 14px}
+ .chapter p{font-size:clamp(14px,3.9vw,19px)}
+ .stepNav{margin-top:15px;justify-content:space-between}
+ .constellation{height:4.4svh;margin:1.8svh 0 1svh}.constellation b{font-size:14px}
+ .skipstory{font-size:13px;min-height:25px}
+ .listing .skyPin{padding:95px var(--g) 9px}
+ .listing #history{padding-bottom:128px}
+ #night{width:35px;height:35px;font-size:20px}
+}
+@media(max-width:760px) and (max-height:750px) and (orientation:portrait){
+ .window{width:36svh}.chapterHead{margin-bottom:8px}.chapterWrap{gap:10px}
+ .chapter h3{font-size:25px;margin:7px 0}.chapter p{font-size:14px;line-height:1.35}
+ .chapter span{font-size:13px}.stepNav{margin-top:8px}.constellation{margin:8px 0 0;height:22px}
+ .skyPin{padding-top:72px;padding-bottom:calc(var(--foot) + 5px)}
+ .portraitScene{gap:22px;padding:84px var(--g) calc(var(--foot) + 30px)}
+ .instant{width:min(49vw,28svh)}.instant span{font-size:16px}
+ .portraitScene .copy p{margin:12px auto 14px}
+}
+@media(max-height:630px) and (orientation:portrait),(max-height:540px) and (orientation:landscape){
+ #journey{height:auto}.skyPin{position:relative;padding-top:82px}
+ .window{width:min(40vw,59svh)}.chapter p{font-size:14px}.chapter h3{font-size:26px}
+ .chapterHead{margin-bottom:15px}
+}
+@media(max-height:630px) and (orientation:portrait){.window{width:40svh}}
+@media print{
+ #journey.listing,#journey,#history,#journey.listing #history{color:#111!important;background:white!important;padding:0!important;height:auto!important}.skyPin{display:none!important}
+}
+
+.portraitScene .pill{text-shadow:none}
+@media(max-width:760px) and (orientation:portrait){.galaxy{background-position:center,58% center}}
+@media(max-width:760px) and (orientation:portrait) and (max-height:750px){.down nav:not(:focus-within){translate:0;opacity:1}.skyPin{padding-bottom:calc(var(--foot) + 14px)}}
+#night{z-index:3}
+#history .career button{background:#101426;color:white}

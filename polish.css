@@ -1,0 +1,133 @@
+h1:not(.name),h2,h3,.jump strong,.giant,.lines a,.sweets h2,.feature h2,.book .copy h2,.portraitScene h1{letter-spacing:-.047em;word-spacing:.045em}
+.lines{letter-spacing:-.044em;word-spacing:.034em;font-size:clamp(40px,6.1vw,128px);line-height:1.075}
+.lines a{padding-right:.06em}
+p{letter-spacing:-.016em}
+.tiny{letter-spacing:-.005em}
+.portraitScene h1{line-height:.94}
+.copy h2,.copy h1,.tiny,.serviceList button{font-kerning:normal}
+#history h3,.chapter h3{letter-spacing:-.034em;line-height:1.02}
+.inlineNav{display:none}
+.case .copy,.art,.print,.chapter,.low{scroll-margin-block:105px}
+.serviceList button,summary,.switch button,#ticket button{scroll-margin-block:120px}
+body:has(dialog[open]) #jewels{pointer-events:none}
+body:has(dialog[open]) .dial{animation-play-state:paused}
+.hero:focus,#contact:focus,#journey:focus,#discover:focus{outline:none}
+nav a[aria-current]{box-shadow:0 2px 8px #050c191c}
+#outside .copy h2{line-height:.95}
+@media(min-width:761px){
+ .sweets .copy,.feature .copy{width:43vw;flex:none}
+ .sweets .laptop,.feature .laptop{width:37vw;flex:none}
+ .sweets .copy h2,.feature .copy h2{font-size:5.65vw}
+ .phone{transform:translateZ(0)}
+ .laptop .phone{right:-5%}
+ .case .actions .under{white-space:nowrap}
+ .service .copy p{max-width:25em}
+ .serviceList{max-width:37vw}
+ .book .copy h2{font-size:7.5vw}
+ .deep header:before{top:-35px}
+}
+@media(min-width:761px) and (max-width:925px){
+ nav a{padding:10px 11px;font-size:13px}.tools button{width:35px;height:35px}.talk{min-height:36px;font-size:12px}
+ .tools{gap:5px}.industrial{width:23vw}.board .switch{gap:0}.board .switch button{font-size:11px;padding:10px 3px}
+ .instant{width:35vw}.portraitScene h1{font-size:10.3vw}.steps button{width:22px}.steps button[aria-pressed=true]{width:32px}
+ .stepNav button{flex-shrink:0}.chapterWrap{grid-template-columns:1fr 1fr}.chapter h3{font-size:33px}
+ .service .tiny{font-size:13px}.service .copy p{max-width:21em}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .exhibition>.caseNav,.serviceGallery>.categories{display:none}
+ .inlineNav{display:flex;position:static;translate:0;margin:0 auto;order:3;pointer-events:auto;flex-shrink:0}
+ .case{padding-bottom:calc(var(--foot) + 24px);gap:3.5svh}
+ .service{padding:42svh var(--g) calc(var(--foot) + 19px);flex-direction:column;justify-content:center;gap:22px}
+ .service .copy p{margin:10px 0 13px}
+ .serviceList button{padding:10px 0;min-height:44px}
+ .service .copy h2{font-size:clamp(42px,12.2vw,80px)}
+ .artSpace{top:max(66px,8svh);height:min(31svh,73vw)}
+ .dial{width:min(29svh,69vw)}
+ #burst{right:4%;bottom:2%;background:#0003;border-radius:30px;padding-left:9px}
+ .copy .tiny{margin-bottom:12px}
+ .sweets .velvet,.feature .velvet{background:linear-gradient(transparent 0%,#00190e 61.5vw),url(media/satin.png) center top/110% auto no-repeat}
+ .feature,.case.sweets{background:#00190e}
+ .sweets h2,.feature h2{font-size:10.9vw;line-height:1.02;text-wrap:balance}
+ .lines{font-size:clamp(35px,8.5vw,60px);line-height:1.09}
+ .portraitScene h1{font-size:11.8vw}
+ .case .art{rotate:none;translate:0 0}
+ .fins{inset:-45% -50% 48%}
+ #outside .spotlight{width:min(74%,32svh)}
+ #outside .copy h2{font-size:11.8vw}
+ .chapterHead{gap:8px}
+ .jump{gap:10px}.jump strong{font-size:11.8vw}
+}
+@media(max-width:375px) and (orientation:portrait){
+ .board .switch button,.inlineNav.categories button{font-size:12px;padding-inline:7px}
+ .artSpace{height:27svh}.dial{width:26svh}
+ .actions{column-gap:13px}.portraitScene h1{font-size:11.3vw}
+ .chapterHead h2{font-size:8.25vw}.chapterHead .under{font-size:12px}
+ .stepNav{gap:1px}.stepNav .steps button{width:20px}.chapter{font-size:14px}.chapter h3{font-size:29px}.chapter p{font-size:15px}
+ .service .tiny{font-size:12px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ nav{top:auto;bottom:auto;translate:0 0}.artSpace{height:50svh;top:21%}
+ .dial{width:47svh}.serviceGallery>.categories,.exhibition>.caseNav{bottom:7px}
+ .serviceList button{padding:10px 0}.portraitScene .instant{width:28vw}
+ .service .copy h2{font-size:48px}.feature h2,.sweets .copy h2{font-size:6vw}
+ .chapterWrap{display:grid;grid-template-columns:1fr 1fr}.chapter p{font-size:14px}.chapter h3{font-size:26px}
+ .stepNav{gap:2px}.stepNav .steps button{width:17px}
+}
+@media(max-width:550px) and (orientation:landscape){.talk,.tools #tune,.spin,.role small{display:none}nav{left:50%}nav a{padding:8px 7px}.logo{width:35px}}
+@media(prefers-reduced-motion:reduce){.case .copy,.case .art{translate:none}}
+
+/* Quick profile and mobile navigation */
+.career{display:flex;gap:26px;align-items:center;justify-content:space-between;padding:34px;border-radius:24px;margin-bottom:30px;background:#e4ecff}
+.career h3,.career p{margin-bottom:6px}.career .pill{flex-shrink:0}
+.intent .under{font-size:14px;color:#c8d9ff}
+.intent{min-height:68px}.printOnly{display:none}
+.lines a{white-space:nowrap}.sweets .phone{pointer-events:none}
+#history time{font-variant-numeric:tabular-nums}
+.gone button{pointer-events:none}
+@media(max-width:760px){
+ .career{align-items:flex-start;flex-direction:column;padding:20px}
+ .intent .under{min-height:38px}
+ #contact{padding-top:104px;padding-bottom:calc(96px + var(--foot))}
+ .connect{gap:15px}
+ .copy h2{letter-spacing:-.044em}
+}
+@media(max-width:760px) and (orientation:portrait) and (max-height:750px){
+ nav{transition:translate .35s var(--ease),opacity .33s}
+ .down nav:not(:focus-within){translate:0 185%;opacity:0}
+ .copy p{font-size:14.5px}
+ .service .copy p{margin:7px 0 10px}
+ .service .tiny{margin-bottom:6px}
+ .service{padding-top:39svh}
+ .walkScene{aspect-ratio:1.7}
+ #journey{padding-top:82px}
+ .chapterHead{margin-bottom:12px}.chapterWrap{gap:16px}
+ #contact{padding-top:82px}.connect{gap:9px}.connect h2{font-size:16vw;margin:0}
+ .low{bottom:calc(12px + var(--foot))}.social{gap:14px}
+ .chapter p{font-size:14px}.stepNav{margin-top:15px}
+}
+@media(max-width:760px) and (orientation:portrait) and (min-height:751px){
+ .service{gap:16px;padding-top:40svh}
+ #outside{padding-top:80px}
+}
+@media(max-width:520px) and (orientation:portrait){
+ .portraitScene h1{font-size:11.4vw}.sweets h2,.feature h2{font-size:10vw}
+ .serviceList button{padding:8px 0}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #model{height:67svh;bottom:-6%}.role{font-size:16px;max-width:28vw}.explore{font-size:14px}
+ .case .art{rotate:none}.case .copy{translate:0 0}.name{top:22svh;font-size:min(11vw,22vh)}
+ .service h2{font-size:50px}
+ .role small{font-size:11px}
+}
+@media print{
+ @page{size:A4;margin:14mm}
+ html,body{background:white!important;color:#111!important;overflow:visible!important}
+ header,aside,body>div,main>section:not(#journey),.skip,.chapterWrap,#seeAll,#printCV,script{display:none!important}
+ main,#journey,#history,.printOnly{display:block!important;min-height:0!important;overflow:visible!important;padding:0!important;margin:0!important}
+ #journey .chapterHead{display:none}
+ #history .career{padding:0 0 4mm;background:none;margin:0}
+ #history .career h3{font:700 27pt A}#history .career p{font:500 11pt/1.45 M}
+ #history .printOnly{font:10pt M;color:#334286}
+ #history article{display:grid;grid-template-columns:36mm 62mm 1fr;gap:4mm;padding:3mm 0;break-inside:avoid}
+ #history h3{font:630 11pt/1.2 A}#history time,#history p{font:500 9pt/1.32 M}
+}

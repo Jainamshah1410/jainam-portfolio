@@ -1,0 +1,137 @@
+/* Final review layer */
+#themeMode[hidden],#keyStyle[hidden],#contact [hidden],#contact .player,.reasons,#contact #mailText,#copyMe{display:none!important}
+#about .photo:before{inset:-5%;border:1px solid #ffecbe80;box-shadow:0 0 2px #fff8c888,0 0 26px #ffcf8247,inset 0 0 20px #ffec9b38;animation:halo 5.4s ease-in-out infinite alternate}
+#about .photo{box-shadow:0 12px 44px #0b0a20a1,0 0 0 4px #121329,0 0 0 5px #ffe3a5,0 0 52px #ffe6a64f;isolation:isolate}
+#about[data-mode="1"] .photo{box-shadow:0 12px 44px #140a21a3,0 0 0 1px #ffe3a5,0 0 60px #ffcf7270}
+#about[data-mode="1"] .photo:before{transform:scale(1.09);box-shadow:0 0 2px #fff9,0 0 35px #ffc87246,inset 0 0 50px #ffdb9349}
+#about .photo span:after{content:'✦';position:absolute;top:3%;right:13%;color:#fff6d4;font:400 17px var(--ser);filter:drop-shadow(0 0 7px #ffce6b);animation:twinkleR 3s ease-in-out infinite}
+#about[data-mode="1"] .photo span:after{right:-5%;top:18%}
+@keyframes halo{from{opacity:.63}to{opacity:1;filter:drop-shadow(0 0 10px #ffe7a3)}}
+@keyframes twinkleR{50%{transform:rotate(55deg) scale(.55)}}
+#about #cycling{vertical-align:baseline}#about .words h1{line-height:1.02}
+#journey .soundWalk{padding:6px 8px;min-width:40px;height:38px;border:1px solid #a1a5d770;border-radius:30px;font-size:13px;white-space:nowrap}#journey .soundWalk[aria-pressed=true]{color:#ffdd90;background:#ffffff17}
+#journey .stepNav .steps button{height:26px}
+#keys button span,#keys #ebony button span{font:italic 560 clamp(18px,1.72vw,36px)/1.2 var(--ser);writing-mode:horizontal-tb;transform:none;letter-spacing:-.06em;bottom:8%;text-shadow:0 1px 1px #fffb}
+#keys #ebony button span{color:#ffdfa6;text-shadow:0 1px 1px #070711;font-size:clamp(15px,1.36vw,29px)}
+#keys #ivory button[aria-pressed=true]{box-shadow:inset 0 -4px #bb884c,0 3px #855d33,0 7px 7px #442f1d55}
+#keys:before{content:'✦   J A I N A M   S H A H   ✦';font:600 clamp(10px,.9vw,18px)/1.3 var(--ser);letter-spacing:.08em;top:5%}
+#stageArt .stageHead{gap:18px}
+#stageArt .scratch{box-shadow:0 22px 50px #03051542,0 1px 2px #fff3cc}
+#stageArt .scratch.open{box-shadow:0 10px 70px #ba77253f,0 2px 1px #fee4b859}
+#stageArt .stageFoot p{max-width:70%}
+.scratch.open:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffefc35e;pointer-events:none}
+#becoming.case{background:radial-gradient(ellipse at 74% 38%,#285591 2%,transparent 39%),radial-gradient(ellipse at 65% 100%,#ba6955,#544872 25%,transparent 51%),linear-gradient(170deg,#07163b,#1d2856 57%,#2b294d)}
+#becoming.case:before{content:'';position:absolute;inset:0;background:linear-gradient(78deg,#080f2a 0%,#0f1c3ee8 24%,#12284650 58%,#14244939),url(media/galaxy.png) center 60%/cover;opacity:.46;animation:skyPulse 12s ease infinite alternate;pointer-events:none}
+#becoming.case .aura{background:radial-gradient(ellipse at 75% 68%,#ffbe61aa,transparent 40%);opacity:.6;animation:bookBreathe 9s ease infinite alternate}
+#becoming.case .tiny,#becoming .signedBook{color:#ffdb96}
+@keyframes skyPulse{to{background-position:50% 78%;opacity:.64}}
+@keyframes bookBreathe{to{opacity:.82;transform:translate(-3%,9%)}}
+#discover.helloHome{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:96svh;padding-block:clamp(100px,12vh,180px);isolation:isolate;background:radial-gradient(ellipse at 82% 40%,#60497270,transparent 36%),linear-gradient(152deg,#0a1026,#161e44 60%,#070f23);color:#fff8e9;--ac:#ffd48b}
+#firstGlint{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#discover:after{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 85% 32%,#d3b5ffc9,transparent 4%,#757ca856 10%,transparent 41%);pointer-events:none;opacity:calc(1 - .56*var(--enter,1))}
+#discover #meetTitle{color:var(--ac);font-size:13px;letter-spacing:.16em}
+#discover #meetLine{font:500 clamp(48px,5.85vw,125px)/1.04 var(--ser);color:inherit;margin:.4em 0 .34em;letter-spacing:-.058em;max-width:12.9em;position:relative;text-wrap:balance}
+#discover #meetNote{font:570 clamp(18px,1.55vw,31px)/1.46 var(--mono);letter-spacing:-.035em;color:#d5dcf8;margin:0 0 34px;max-width:30em}
+#discover :is(#meetLine,#meetTitle,#meetNote,.actions){opacity:clamp(.1,calc(var(--enter,1) * 1.15),1);translate:0 calc((1 - var(--enter,1)) * 90px)}
+#discover .actions{gap:25px}
+#discover .actions .primary{background:#fffaeb;color:#11162c}
+#discover .actions .linky{color:inherit}
+#contact{min-height:97svh;align-items:stretch;text-align:left}
+#contact .talkWrap{grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);align-items:center}
+#contact #bigTalk{display:flex;align-items:center;justify-content:flex-start;width:max-content;max-width:100%;cursor:pointer;gap:.23em;border:0!important;background:none!important;outline-offset:8px;color:inherit}
+#bigTalk .openArrow{display:inline-block;padding:0;margin:0;font:400 .76em/1 var(--mono);border:none;border-radius:0;color:var(--ac);transition:.38s;box-shadow:none;background:none}
+#bigTalk:hover .openArrow{transform:translate(.08em,-.08em)}
+#whereFrom{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--ac);margin-bottom:16px}
+#whereFrom:before{content:'✦';margin-right:12px}
+#contact #promptContact{min-height:0;max-width:33em;font-size:clamp(17px,1.45vw,28px);margin:24px 0 12px;font-weight:650;color:inherit}
+#noteLabel{display:none}
+#contact #noteText{width:min(100%,36em);border-radius:13px;border:1px solid #bbc0db47;color:inherit;display:block;background:#ffffff09;font:540 clamp(14px,1.08vw,21px)/1.5 var(--mono);letter-spacing:-.023em;padding:15px 17px;resize:vertical;min-height:5.4em;max-height:16em;margin:0 0 22px;box-sizing:border-box}
+#noteText:focus-visible{outline:2px solid var(--ac);outline-offset:4px}
+#signature{position:relative;display:grid;isolation:isolate;place-items:center;min-width:0;aspect-ratio:1;color:#fff8ec;pointer-events:none}
+#signature>span{font:900 italic clamp(95px,13vw,280px)/1 A,Arial;letter-spacing:-.13em;transform:rotate(-6deg);padding-right:.16em;background:linear-gradient(156deg,#f7efff 12%,#f2bf7b 38%,#fff4c8 50%,#e5dbff 64%,#958ac9 82%);background-clip:text;color:transparent;filter:drop-shadow(0 8px 19px #231e4e5e)}
+#signature sup{font:400 .25em/1 var(--ser);color:#ffe2a9;position:absolute;top:3%;right:-8%;letter-spacing:0}
+.sigOrbit,.sigOrbit:after,.sigOrbit:before{position:absolute;inset:9%;border:1px solid #ffe0a750;border-radius:50%;box-shadow:inset 0 0 40px #f3c47711;transform:rotate(25deg);animation:spine 18s linear infinite}
+.sigOrbit:before,.sigOrbit:after{content:'';inset:3% -9%;transform:rotate(-26deg);animation:none}
+.sigOrbit:after{inset:9% -6%;transform:rotate(72deg);box-shadow:0 0 14px #ffa63b13}
+#contact .outLinks{margin:19px 0 0}#contact .profileChoice{margin-top:20px}
+#contact .contactEnd{justify-content:flex-end;border:0;margin-top:12px;padding:0}
+#contact .contactLight{animation:skyPulse 15s ease-in-out infinite alternate}
+@keyframes spine{to{transform:rotate(385deg)}}
+.fromBrief{display:block;border-bottom:1px solid;margin:14px 0;padding:4px 0;font:700 14px var(--mono);color:#433168}
+.lumen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen;z-index:0}
+.fixedArt .glow{animation:sculptGlow 11s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sculptGlow{0%{translate:0 -2%;scale:1.01}100%{translate:-2% 1%;scale:1.1}}
+body[data-theme=light] #discover.helloHome{background:radial-gradient(ellipse at 74% 35%,#f2cd9a,transparent 42%),linear-gradient(120deg,#fffbed,#dde4fc);color:#192142;--ac:#6d4223}
+body[data-theme=light] #discover #meetNote{color:#343f62}
+body[data-theme=light] #signature>span{background-image:linear-gradient(140deg,#142341,#735577 49%,#2f3973);filter:none}
+body[data-theme=light] .sigOrbit,body[data-theme=light] .sigOrbit:after,body[data-theme=light] .sigOrbit:before{border-color:#68587666}
+body[data-theme=light] #contact #noteText{background:#ffffff6b;border-color:#29315f55}
+body[data-theme=light] #about{--pale:#ffe6ba;--fg:#fffbf5;--panel:#161b3a;--ac:#ffdb98;--fill:#172243a8;--edgeglass:#ffffff6b;color:#fffaf3;background:#18223f}
+body[data-theme=light] #about #world:after{background:linear-gradient(85deg,#111b36f2,#172440a3 38%,transparent 66%),linear-gradient(#0f1c3722,transparent 65%,#121930cc)}
+body[data-theme=light] #about #world img{filter:brightness(1.09) saturate(1.03)}
+body[data-theme=light][data-page=about]:not(.inContact):not(.deep) header .logo{color:white}
+body[data-theme=light] .serviceGallery .fixedArt{background:linear-gradient(100deg,#fdf8f0 10%,#fffbf5 36%,var(--c1) 100%)}
+body[data-theme=light] .serviceGallery .fixedArt .glow{opacity:.52;mix-blend-mode:soft-light}
+body[data-theme=light] #becoming.case:before{opacity:.1;animation:none}
+body[data-theme=light] #becoming.case .signedBook{color:#513649}
+@media(max-width:1040px){#journey .chapterHead{gap:8px;flex-wrap:wrap}#journey .chapterButtons{gap:10px}#discover #meetLine{font-size:6.3vw}#contact .talkWrap{grid-template-columns:1.2fr .8fr}}
+@media(max-width:760px){
+ #contact .talkWrap{display:block}#contact #signature{display:none}#contact #bigTalk{font-size:clamp(53px,14vw,93px)}#contact #promptContact{margin-top:18px}#contact #whereFrom{font-size:11px}
+ #contact{min-height:100svh;padding-block:105px 112px}#contact .contactEnd{margin-top:28px}
+ #discover.helloHome{min-height:94svh;padding:108px 6vw 155px}
+ #discover #meetLine{font-size:clamp(37px,9.25vw,68px);max-width:13em}#discover #meetNote{font-size:clamp(16px,4vw,21px);max-width:24em}
+ #discover .actions{gap:20px}
+ #about{min-height:100svh;padding:clamp(87px,12svh,124px) 6vw 162px;justify-content:flex-start}
+ #about .welcome{display:flex;align-items:center;flex-direction:column;gap:clamp(24px,4svh,40px);margin:auto}
+ #about .photo{position:relative;inset:auto;width:clamp(106px,min(32.4vw,19svh),172px);order:-1;padding:6px;flex-shrink:0}
+ #about .photo span{font-size:clamp(12px,min(3.32vw,2svh),17px);padding:.36em 0 .11em}
+ #about .photo img{aspect-ratio:.95}
+ #about .words{text-align:center;width:100%}
+ #about .words .mini{width:100%;font-size:14px}
+ #about .words h1{white-space:nowrap;width:100%;font-size:clamp(32px,10.1vw,67px);margin:.35em 0 .44em;text-align:center;line-height:1.05}
+ #about .words h1 br{display:none}#about .words h1>span:first-child:after{content:' '}
+ #about #blessing{width:100%;max-width:27em;margin:0 auto 16px;font-size:clamp(16px,3.87vw,23px);min-height:2.7em;line-height:1.34}
+ #about .words .actions{justify-content:center}
+ #about .scenefoot{bottom:clamp(94px,12svh,130px)}
+ #about #world img{height:80%;object-position:50% center}
+ #about #world #day{object-position:53% center}
+ #about #world:after,body[data-theme=light] #about #world:after{background:linear-gradient(#07112822 0%,#050a2099 45%,#05091f9a 64%,transparent 85%,#080e22 99%)}
+ #about #air{opacity:.74}
+ #journey .chapterButtons{gap:8px;justify-content:space-between}
+ #journey .chapterButtons #walkPlay,#journey .chapterButtons button{font-size:clamp(10px,2.66vw,15px);white-space:nowrap}
+ #journey .chapterButtons .soundWalk{min-width:28px;padding:5px;height:30px}
+ #stageArt .stageFoot p{max-width:100%}
+ #keys #ivory button span{font-size:18px}#keys #ebony button span{font-size:15px}
+ #keys:before{font-size:10px}
+ body[data-theme=light] .serviceGallery .fixedArt{background:linear-gradient(0deg,#fffaf1 26%,#fffaf1 57%,var(--c1) 114%)}
+}
+@media(max-width:365px){#journey .chapterButtons{gap:4px}#journey .chapterButtons #walkPlay{padding:7px 4px}#journey .chapterButtons>*{font-size:10px!important}}
+@media(max-height:700px) and (orientation:portrait){#about{padding-top:86px}#about .welcome{gap:21px}#about .photo{width:106px}#about .words h1{margin:.25em 0 .34em}#about .scenefoot{bottom:85px}}
+@media(prefers-reduced-motion:reduce){.photo:before,.photo span:after,.sigOrbit,.glow,#contact .contactLight{animation:none!important}}
+/* Keep contact in reach on a phone. The contact screen uses a glass header. */
+body.inContact header nav a:not([aria-current]){color:#fff!important}
+body.inContact header nav a[aria-current]{background:#fffaf1!important;color:#12142c!important}
+body.inContact header nav a:not([aria-current]):hover{background:#ffffff26!important}
+body.inContact header .tools .quickTalk{background:#fffaf1!important;color:#12142c!important}
+@media(max-width:925px){
+ body header .tools .quickTalk{display:inline-flex!important;font-size:12px;padding:10px 13px;min-height:36px;justify-content:center}
+ #contact #noteText,#brief textarea{font-size:16px}
+}
+@media(min-width:761px) and (max-width:925px){body header nav a{padding-inline:9px;font-size:12px}}
+@media(max-width:370px){body header .tools .quickTalk{font-size:11px;padding-inline:10px}}
+/* The wardrobe already occupies this space on the opening screen. */
+@media(max-width:960px) and (orientation:portrait){
+ body[data-page=index]:not(.belowHero) header .tools .quickTalk{display:none!important}
+}
+@media(max-width:760px) and (orientation:portrait){
+ #outside #mic.spotlight{width:min(64vw,27svh)}
+ #outside .copy details{padding:.24em 0}
+ #outside .copy details summary{display:flex;align-items:center;justify-content:space-between;min-height:45px;padding-block:6px}
+ #outside .copy>p{margin-bottom:22px}
+ #outside .copy{padding-bottom:12px}
+ #outside #mic span{padding:9px 12px;font-size:14px}
+}
+@media(max-width:365px){
+ #skills .skillHead h2{font-size:8.25vw}
+}
+
