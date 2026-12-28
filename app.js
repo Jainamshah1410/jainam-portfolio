@@ -6,7 +6,34 @@ window.words=structuredClone(defaults);window.pref={...fresh};window.clips=[]
 window.saveDraft=()=>{}
 let pg='',view='',refresh=false
 const linkProfile='<button class="profileChoice" type="button">Choose a profile ↓</button>'
+// The header can be interactive while the character and page scripts are downloading.
+// Give cross-page links real top-level URLs, including when opened in a new tab.
+function installNavigation(){
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]')
+  if(!a||e.defaultPrevented||a.hasAttribute('download')||e.button!==0||e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return
+  if(a.dataset.pageLink){
+   e.preventDefault()
+   const [page,section]=a.dataset.pageLink.split('/')
+   parent.change(page,section)
+  }else if(!window.jump&&a.getAttribute('href').startsWith('#')){
+   e.preventDefault()
+   parent.startSection=a.getAttribute('href').slice(1)
+  }
+ },true)
+}
 function assemble(p){
+ const root=new URL(location.href)
+ root.hash=''
+ const safeRoot=safe(root.href)
+ const early='<script>('+installNavigation.toString()+')()<\/script>'
+ return pageMarkup(p).replace('<head>','<head>'+early)
+  .replace(/href="(index|projects|services|about)\.html(?:#([\w-]+))?"/g,(_,page,id)=>{
+   const path=page+(id?'/'+id:'')
+   return 'href="'+safeRoot+'#'+path+'" target="_top" data-page-link="'+path+'"'
+  })
+}
+function pageMarkup(p){
  const ss=words.services.map(([title,tag,desc,items],i)=>'<section class="service" id="'+routes[i]+'"><div class="copy"><div class="tiny">0'+(i+1)+' &nbsp; / &nbsp; 05 &nbsp; · &nbsp; '+safe(tag)+'</div><h2>'+safe(title)+'</h2><p>'+safe(desc)+'</p><div class="serviceList">'+items.map(([name],j)=>'<button data-s="'+i+','+j+'">'+safe(name)+' <span>↗</span></button>').join('')+'</div></div></section>').join('')+'<div class="categories">'+['Strategy','Creative','AI & web','Video','Personal'].map((s,i)=>'<button data-group="'+i+'">'+s+'</button>').join('')+'</div>'
  const out='<div class="tiny">'+safe(words.labels[5])+'</div><h2>'+safe(words.hobbies[0][0])+'</h2><p>'+safe(words.hobbies[0][1])+'</p>'+words.hobbies.slice(1).map(([t,d])=>'<details><summary>'+safe(t)+'</summary><p>'+safe(d)+'</p></details>').join('')
  const hist='<div class="career"><div><h3>'+safe(words.home[0])+'</h3><p>'+safe(words.home[2])+'</p></div>'+linkProfile+'</div><div>'+words.timeline.map(([d,t,x])=>'<article><time>'+safe(d)+'</time><h3>'+safe(t)+'</h3><p>'+safe(x)+'</p></article>').join('')+'</div>'

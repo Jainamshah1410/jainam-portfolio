@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Jainam Shah · My work</title>
+<script>
+const page='projects'
+const section=/^#[\w-]+$/.test(location.hash)?location.hash.slice(1):''
+if(window!==parent && typeof parent.change==='function'){
+ parent.change(page,section)
+}else{
+ const url=new URL(location.protocol==='file:'?'index.html':'./',location.href)
+ url.search=location.search
+ url.hash=page+(section?'/'+section:'')
+ location.replace(url.href)
+}
+</script>
+</head><body><a href="./#projects" target="_top">Open My work</a></body></html>
